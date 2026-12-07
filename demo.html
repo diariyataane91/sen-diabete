@@ -18,7 +18,13 @@
 @media (max-width:860px){.demo-grid{grid-template-columns:minmax(0,1fr)}}
 .col-title{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--violet);margin:0 0 10px}
 .sim{background:#0F172A;border-radius:34px;padding:14px;box-shadow:0 18px 40px rgba(20,16,50,.25);max-width:360px}
-.sim-screen{background:#fff;border-radius:24px;overflow:hidden}
+.sim-screen{background:#fff;border-radius:24px;overflow:hidden;position:relative}
+.notif{position:absolute;left:10px;right:10px;top:10px;z-index:5;background:rgba(15,23,42,.94);color:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 10px 24px rgba(15,23,42,.35);transform:translateY(-140%);opacity:0;transition:transform .35s ease,opacity .35s ease;cursor:pointer}
+.notif.show{transform:translateY(0);opacity:1}
+.notif .n-top{display:flex;justify-content:space-between;font-size:12px;color:#CBD5E1;margin-bottom:2px}
+.notif .n-title{font-weight:600;font-size:14px}
+.notif .n-text{font-size:14px;color:#E2E8F0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.notif{transition:none}}
 .panel{padding:16px}
 .sim-title{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600;color:var(--indigo)}
 .inbox{border-top:1px solid var(--line);padding:14px 16px 16px}
@@ -96,6 +102,7 @@ dialog::backdrop{background:rgba(20,16,50,.5)}
       <p class="col-title">Côté patient</p>
       <div class="sim">
         <div class="sim-screen">
+          <div id="notif" class="notif" role="status" aria-live="polite" hidden><div class="n-top"><span>Messages</span><span>maintenant</span></div><div class="n-title">Votre cabinet (SEN'Diabète)</div><div id="notif-text" class="n-text"></div></div>
           <div class="sim-title"><span>Téléphone d'Awa (fictive)</span><span class="note">USSD</span></div>
           <div id="panel-ussd" class="panel">
             <div id="ussd-screen" class="ussd-screen" aria-live="polite"></div>
@@ -316,6 +323,28 @@ function lireNombre(txt, min, max) {
   return v;
 }
 
+// ===== Notification sur le téléphone d'Awa (au lieu d'une boîte de dialogue) =====
+var notif = document.getElementById('notif');
+var minuterieNotif = null;
+function montrerNotification(texte) {
+  document.getElementById('notif-text').textContent = texte;
+  notif.hidden = false;
+  requestAnimationFrame(function () { requestAnimationFrame(function () { notif.classList.add('show'); }); });
+  if (window.matchMedia && window.innerWidth < 860) {
+    document.querySelector('.sim').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  clearTimeout(minuterieNotif);
+  minuterieNotif = setTimeout(cacherNotification, 5000);
+}
+function cacherNotification() {
+  notif.classList.remove('show');
+  setTimeout(function () { if (!notif.classList.contains('show')) notif.hidden = true; }, 400);
+}
+notif.addEventListener('click', function () {
+  cacherNotification();
+  document.getElementById('inbox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
 // ===== SMS urgent (soignant -> patient) =====
 var prenoms = { awa: 'Awa', moussa: 'Moussa', fatou: 'Fatou' };
 var selectPatient = document.getElementById('sms-patient');
@@ -340,6 +369,7 @@ document.getElementById('sms-form').addEventListener('submit', function (e) {
     bulle.appendChild(el('small', null, 'SMS urgent de votre cabinet · à l\'instant'));
     bulle.appendChild(document.createTextNode(txt));
     document.getElementById('inbox').prepend(bulle);
+    montrerNotification(txt);
     statut.textContent = 'SMS envoyé à Awa (fictive) : regardez son téléphone.';
   } else {
     statut.textContent = 'SMS envoyé à ' + patients[id].nom + ' (démo).';
