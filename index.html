@@ -1,256 +1,194 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SEN'Diabète - Le suivi médical par SMS</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style> body { font-family: 'Inter', sans-serif; } </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEN'Diabète — Suivi du diabète et de l'hypertension par code USSD</title>
+<meta name="description" content="SEN'Diabète : vos patients envoient leur glycémie et leur tension par code USSD, même sans smartphone ni internet. Vous retrouvez leur historique avant chaque consultation et pouvez les prévenir par SMS en cas d'urgence. Pilote gratuit à Dakar.">
+<link rel="icon" href="assets/logo-sen-diabete.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
-    <!-- Navbar -->
-    <nav class="bg-white shadow-sm sticky top-0 z-40">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition">
-                <img src="https://i.postimg.cc/h4xvsywC/Logo-V2.png" alt="SEN'Diabète Logo" class="h-10 w-auto object-contain">
-                <span class="text-xl font-bold text-blue-900">SEN'Diabète</span>
-            </a>
-            <div class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
-                <a href="#solution" class="hover:text-blue-600 transition">Notre Solution</a>
-                <a href="#comment" class="hover:text-blue-600 transition">Comment ça marche</a>
-                <a href="a-propos.html" class="hover:text-blue-600 transition">À propos</a>
-                <a href="confidentialite.html" class="hover:text-blue-600 transition">Confidentialité</a>
-            </div>
-            <button onclick="openModal('contact')" class="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition">
-                Nous contacter
-            </button>
-        </div>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img src="assets/logo-sen-diabete.png" alt=""><span>SEN'Diabète</span></a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="#comment">Comment ça marche</a></li>
+        <li><a href="demo.html">La démo</a></li>
+        <li><a href="pilote.html">Le pilote</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a class="btn btn-primary" href="pilote.html">Réserver une place de pilote</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <header class="max-w-6xl mx-auto px-4 py-20 text-center">
-        <span class="text-emerald-600 font-semibold tracking-wide uppercase text-sm mb-4 block">Santé Numérique au Sénégal</span>
-        <h1 class="text-4xl md:text-6xl font-bold text-slate-900 mb-6 leading-tight">
-            Le suivi du diabète et de l'hypertension, <br> 
-            <span class="text-blue-600">même sans smartphone.</span>
-        </h1>
-        <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-10">
-            SEN'Diabète permet aux patients d'envoyer leurs constantes vitales par simple SMS ou code USSD, et aux médecins de les suivre sur une plateforme sécurisée.
-        </p>
-        <div class="flex flex-col md:flex-row justify-center gap-4">
-            <a href="#solution" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition shadow-md">Découvrir la solution</a>
-            <button onclick="openModal('partenaire')" class="bg-white text-blue-600 border border-blue-200 px-8 py-3 rounded-lg font-semibold hover:bg-slate-50 transition">
-                Espace Partenaires
-            </button>
-        </div>
-    </header>
+<main id="contenu">
 
-    <!-- Solution Section -->
-    <section id="solution" class="bg-white py-20">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">Une technologie inclusive et souveraine</h2>
-                <p class="text-slate-600">Conçue pour la réalité du terrain sénégalais.</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="p-8 bg-slate-50 rounded-2xl border border-slate-100 text-center">
-                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mx-auto mb-6 text-2xl">💬</div>
-                    <h3 class="text-xl font-bold mb-3">SMS & USSD</h3>
-                    <p class="text-slate-600 text-sm">Aucun besoin d'internet ou de smartphone. Une technologie accessible à tous, partout au Sénégal.</p>
-                </div>
-                <div class="p-8 bg-slate-50 rounded-2xl border border-slate-100 text-center">
-                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mx-auto mb-6 text-2xl">🛡️</div>
-                    <h3 class="text-xl font-bold mb-3">Données Souveraines</h3>
-                    <p class="text-slate-600 text-sm">Hébergement 100% sécurisé au Sénégal, en totale conformité avec la Commission de Protection des Données (CDP).</p>
-                </div>
-                <div class="p-8 bg-slate-50 rounded-2xl border border-slate-100 text-center">
-                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mx-auto mb-6 text-2xl">🩺</div>
-                    <h3 class="text-xl font-bold mb-3">Suivi Médical</h3>
-                    <p class="text-slate-600 text-sm">Les médecins accèdent à un tableau de bord clair pour suivre l'évolution des patients et ajuster les traitements.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Comment ça marche -->
-    <section id="comment" class="py-20">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <h2 class="text-3xl font-bold text-slate-900 mb-10">Simple comme un SMS</h2>
-            <div class="flex flex-col md:flex-row gap-6 justify-center">
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex-1">
-                    <div class="text-blue-600 font-bold text-2xl mb-2">1</div>
-                    <p class="text-sm text-slate-600">Le patient envoie <strong>"G 1.20"</strong> ou <strong>"T 140/90"</strong> par SMS.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex-1">
-                    <div class="text-blue-600 font-bold text-2xl mb-2">2</div>
-                    <p class="text-sm text-slate-600">La plateforme enregistre la donnée de façon sécurisée.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex-1">
-                    <div class="text-blue-600 font-bold text-2xl mb-2">3</div>
-                    <p class="text-sm text-slate-600">Le médecin consulte l'historique sur son tableau de bord.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Transition vers la Démo -->
-    <section class="bg-blue-900 py-16">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <h2 class="text-3xl font-bold text-white mb-4">Prêt à alléger votre charge mentale ?</h2>
-            <p class="text-blue-100 mb-8 max-w-2xl mx-auto">
-                Découvrez à quoi ressemble votre futur tableau de bord. Testez notre démo interactive : simulez la réception d'un SMS et consultez le dossier d'un patient en un clic.
-            </p>
-            <a href="demo.html" class="inline-block bg-emerald-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-emerald-600 transition shadow-lg text-lg">
-                Découvrir la Démo Interactive
-            </a>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-300 py-12">
-        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="text-center md:text-left">
-                <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
-                    <img src="https://i.postimg.cc/h4xvsywC/Logo-V2.png" alt="Logo" class="h-8 w-auto bg-white rounded-full p-1">
-                    <span class="text-xl font-bold text-white">SEN'Diabète</span>
-                </div>
-                <p class="text-sm text-slate-400">© 2026 SEN'Diabète - NINEA : 008948690</p>
-                <p class="text-sm text-slate-400">Tous droits réservés.</p>
-            </div>
-            <div class="text-center md:text-right text-sm">
-                <p class="mb-2"><strong>Contact :</strong> contact@sen-diabete.com</p>
-                <p class="mb-2"><strong>Téléphone :</strong> 77 165 71 72</p>
-                <p class="mb-4"><strong>Localisation :</strong> Dakar, Sénégal</p>
-                <a href="confidentialite.html" class="text-emerald-400 hover:text-emerald-300 underline">Politique de Confidentialité</a>
-            </div>
-        </div>
-        <!-- Section Newsletter -->
-<section class="bg-slate-100 py-16 border-t border-slate-200">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">Restez informé de nos avancées</h2>
-        <p class="text-slate-600 mb-6">Recevez nos actualités sur le suivi du diabète et de l'hypertension au Sénégal.</p>
-        
-        <!-- REMPLACEZ L'URL PAR UN TROISIÈME FORMSPREE OU UTILISEZ LE MÊME AVEC UN CHAMP CACHÉ -->
-        <form action="https://formspree.io/f/maeezwwk" method="POST" class="flex flex-col sm:flex-row justify-center gap-3 max-w-lg mx-auto">
-            <!-- Champ caché pour identifier que c'est une newsletter -->
-            <input type="hidden" name="type" value="Newsletter">
-            <input type="email" name="email" placeholder="Votre adresse email" required class="px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-500 flex-grow text-sm">
-            <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition shadow-sm text-sm">
-                S'abonner
-            </button>
-        </form>
-        <p class="text-xs text-slate-400 mt-4">Nous respectons votre vie privée. Pas de spam.</p>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Santé numérique au Sénégal</p>
+      <h1>Le suivi du diabète et de l'hypertension entre deux consultations, <span class="accent">même sans smartphone.</span></h1>
+      <p class="lead">Vos patients envoient leur glycémie et leur tension par code USSD, depuis n'importe quel téléphone, sans internet. Vous retrouvez leur historique avant chaque rendez-vous, vous pouvez les prévenir par SMS en cas d'urgence, et vous restez seul à décider du traitement.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="pilote.html">Réserver une place de pilote</a>
+        <a class="btn btn-ghost" href="demo.html">Voir la démo</a>
+      </div>
+      <ul class="proof">
+        <li>2e prix POESAM 2022 (Orange)</li>
+        <li>Données hébergées à Dakar</li>
+        <li>Fondé par une infirmière</li>
+      </ul>
     </div>
+    <div class="phone-card" aria-label="Exemple d'écran USSD sur le téléphone d'un patient">
+      <p class="label">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 2.5c-3.3 4.4-6 8-6 11.2a6 6 0 0 0 12 0c0-3.2-2.7-6.8-6-11.2z" fill="#E8263F"/></svg>
+        Exemple : le téléphone du patient (USSD)
+      </p>
+      <div class="ussd-mini">Bienvenue sur SEN'Diabete. Que souhaitez-vous faire ?
+1. Envoyer une glycemie
+2. Envoyer une tension</div>
+      <p class="tiny" style="margin:0 0 12px">Le patient tape <strong>1</strong>, puis sa valeur : <strong>120</strong></p>
+      <div class="ussd-mini">Merci. Glycemie de 120 mg/dL enregistree.</div>
+      <p class="tiny">Sans internet · sur tous les téléphones, même à touches</p>
+    </div>
+  </div>
 </section>
-    </footer>
 
-    <!-- ========================================== -->
-    <!-- MODALE PARTENAIRES & CONTACT (DYNAMIQUE)   -->
-    <!-- ========================================== -->
-    <div id="contactModal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-60 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
-            <button type="button" onclick="document.getElementById('contactModal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 font-bold text-xl">✕</button>
-            
-            <h3 id="modal-title" class="text-2xl font-bold text-blue-900 mb-2"></h3>
-            <p id="modal-desc" class="text-sm text-slate-600 mb-6"></p>
-
-            <a href="https://wa.me/221771657172?text=Bonjour%2C%20je%20souhaite%20avoir%20plus%20d'informations%20sur%20SEN'Diab%C3%A8te." target="_blank" class="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition mb-4 shadow-sm">
-                💬 Discuter sur WhatsApp
-            </a>
-
-            <div class="flex items-center gap-3 mb-4">
-                <div class="flex-1 h-px bg-slate-200"></div>
-                <span class="text-xs text-slate-400 font-medium">OU</span>
-                <div class="flex-1 h-px bg-slate-200"></div>
-            </div>
-
-            <form id="contact-form" action="https://formspree.io/f/maeezwwk" method="POST" onsubmit="return handleFormSubmit(event)" class="space-y-4">
-                <div>
-                    <input type="text" name="nom" placeholder="Votre nom / Structure" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
-                </div>
-                <div>
-                    <input type="email" name="email" placeholder="Votre email professionnel" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
-                </div>
-                <div>
-                    <textarea name="message" placeholder="Votre message..." rows="3" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm"></textarea>
-                </div>
-                <button type="submit" id="submit-btn" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition shadow-sm">
-                    Envoyer le message
-                </button>
-            </form>
+<section id="comment">
+  <div class="wrap">
+    <h2>Comment ça marche</h2>
+    <p class="sub">Pas besoin d'internet ni de smartphone. Le code USSD est remis au patient lors de son inscription par sa structure de soins.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 6h4M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14h.01M9 17h.01M12 17h.01M15 17h.01"/></svg>
         </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODALE DE SUCCÈS                           -->
-    <!-- ========================================== -->
-    <div id="successModal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-60 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-8 text-center relative shadow-2xl">
-            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">✓</div>
-            <h3 class="text-2xl font-bold text-slate-900 mb-2">Message envoyé !</h3>
-            <p class="text-sm text-slate-600 mb-6">Merci pour votre message. Nous reviendrons vers vous dans les plus brefs délais.</p>
-            <button type="button" onclick="document.getElementById('successModal').classList.add('hidden')" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
-                Fermer
-            </button>
+        <h3>Le patient envoie ses mesures par code USSD</h3>
+        <p>Il compose le code SEN'Diabète, puis se laisse guider par le menu :</p>
+        <ul>
+          <li><span class="code">1</span> Envoyer une glycémie, en mg/dL (exemple : 120)</li>
+          <li><span class="code">2</span> Envoyer une tension (exemple : 130/80)</li>
+        </ul>
+        <p style="margin-top:10px">Il tape sa valeur, valide, et voit une confirmation à l'écran.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg>
         </div>
+        <h3>Le soignant prévient le patient par SMS, si c'est urgent</h3>
+        <p>Le SMS est réservé aux professionnels de santé. Depuis son tableau de bord, le médecin ou l'infirmier peut envoyer un message urgent à un patient, par exemple pour lui demander de rappeler le cabinet.</p>
+        <p style="margin-top:10px">Le patient le lit sur n'importe quel téléphone.</p>
+      </div>
     </div>
+    <ol class="steps">
+      <li><strong>Le patient envoie sa mesure</strong>par code USSD, quand son médecin le lui a demandé.</li>
+      <li><strong>La mesure est enregistrée</strong>dans le dossier du patient, sur des serveurs situés à Dakar.</li>
+      <li><strong>Le médecin consulte l'historique</strong>sur son espace SEN'Diabète-Suivi, avant le rendez-vous, et peut prévenir le patient par SMS si c'est urgent.</li>
+    </ol>
+    <p class="note" style="margin-top:20px">SEN'Diabète n'est pas un service d'urgence. En cas d'urgence vitale, appelez le SAMU au 1515. Le patient peut arrêter le service à tout moment en prévenant sa structure de soins.</p>
+    <p style="margin-top:24px"><a class="btn btn-ghost" href="demo.html">Essayer la démo</a></p>
+  </div>
+</section>
 
-    <script>
-        // Fonction pour ouvrir la modale avec le bon texte
-        function openModal(type) {
-            const title = document.getElementById('modal-title');
-            const desc = document.getElementById('modal-desc');
+<section class="alt">
+  <div class="wrap">
+    <h2>Pensé pour les médecins et les structures de soins</h2>
+    <p class="sub">Aujourd'hui, les chiffres des patients arrivent souvent par WhatsApp, en photos de carnets ou par téléphone. SEN'Diabète les range au même endroit.</p>
+    <div class="cards">
+      <div class="card"><h3>L'historique avant le rendez-vous</h3><p>Les mesures envoyées entre deux consultations sont classées par patient et par date.</p></div>
+      <div class="card"><h3>Tous vos patients inclus</h3><p>Un simple téléphone suffit, même sans smartphone et sans connexion internet.</p></div>
+      <div class="card"><h3>Le médecin décide</h3><p>SEN'Diabète transmet les mesures. Il ne pose pas de diagnostic et ne modifie aucun traitement.</p></div>
+      <div class="card"><h3>Des données au Sénégal</h3><p>Hébergement chez Orange Business à Dakar, sans transfert hors du Sénégal. <a href="confidentialite.html">En savoir plus</a>.</p></div>
+    </div>
+  </div>
+</section>
 
-            if (type === 'partenaire') {
-                title.innerText = "Devenir Partenaire";
-                desc.innerText = "Vous êtes une mutuelle, une ONG ou un programme de santé ? Discutons des synergies possibles pour améliorer le suivi des patients.";
-            } else if (type === 'contact') {
-                title.innerText = "Nous sommes à votre écoute";
-                desc.innerText = "Vous êtes un médecin, un établissement de santé ou un patient ? Une question ? N'hésitez pas à nous écrire.";
-            }
+<section id="pilote">
+  <div class="wrap two-col">
+    <div>
+      <h2>3 places de pilote gratuit, pour des cabinets et cliniques à Dakar</h2>
+      <ul class="checks">
+        <li>60 jours, gratuit, sans engagement d'abonnement</li>
+        <li>10 à 20 patients, un référent dans votre équipe</li>
+        <li>Formation de l'équipe et support par WhatsApp</li>
+        <li>Point au jour 30, bilan écrit au jour 60</li>
+        <li>Arrêt sans frais si les critères de réussite ne sont pas atteints</li>
+      </ul>
+      <p class="note">Le démarrage auprès des patients a lieu après les validations réglementaires.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="pilote.html">Voir les conditions et réserver</a>
+        <a class="btn btn-wa" href="https://wa.me/221771657172?text=PILOTE%20%E2%80%94%20Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20place%20de%20pilote%20SEN%27Diab%C3%A8te.">Écrire PILOTE sur WhatsApp</a>
+      </div>
+      <p class="note" style="margin-top:12px">Le plus simple : écrivez <strong>PILOTE</strong> sur WhatsApp au <a href="https://wa.me/221771657172?text=PILOTE%20%E2%80%94%20Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20place%20de%20pilote%20SEN%27Diab%C3%A8te.">+221 77 165 71 72</a>.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Le prix après le pilote</h3>
+      <div class="table-scroll">
+        <table class="prix">
+          <thead><tr><th>Formule</th><th>Patients suivis</th><th>Prix par mois (TTC)</th></tr></thead>
+          <tbody>
+            <tr><td>Essentiel</td><td>jusqu'à 50</td><td>149 900 FCFA</td></tr>
+            <tr><td>Pro</td><td>jusqu'à 200</td><td>349 900 FCFA</td></tr>
+            <tr><td>Établissement</td><td>jusqu'à 500</td><td>799 900 FCFA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Pour un pilote de 10 à 20 patients, la formule conseillée ensuite est Essentiel.</p>
+    </div>
+  </div>
+</section>
 
-            document.getElementById('contactModal').classList.remove('hidden');
-        }
+<section class="alt">
+  <div class="wrap founder">
+    <img class="avatar" src="assets/photo-diariyata.jpg" alt="Diariyata Ndiaye, fondatrice de SEN'Diabète" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar-fallback',textContent:'DN'}))">
+    <div>
+      <h2 style="font-size:28px">Fondé par Diariyata Ndiaye, infirmière</h2>
+      <p class="sub" style="margin-bottom:12px">SEN'Diabète est né de visites de terrain et d'échanges avec des soignants au Sénégal. Le projet a reçu le 2e prix POESAM 2022 (Orange).</p>
+      <a href="a-propos.html">Découvrir l'histoire du projet</a>
+    </div>
+  </div>
+</section>
 
-        // Fonction pour gérer l'envoi du formulaire
-        async function handleFormSubmit(event) {
-            event.preventDefault();
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Parlons de vos patients</h2>
+        <p>Une démo de 20 minutes en visio ou par téléphone, à l'heure qui vous convient.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-wa" href="https://wa.me/221771657172?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20SEN%27Diab%C3%A8te.">Écrire sur WhatsApp</a>
+        <a class="btn btn-light" href="mailto:contact@sen-diabete.com?subject=D%C3%A9mo%20SEN%27Diab%C3%A8te">contact@sen-diabete.com</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-            const form = document.getElementById('contact-form');
-            const submitBtn = document.getElementById('submit-btn');
-            const originalText = submitBtn.innerText;
+</main>
 
-            submitBtn.innerText = 'Envoi en cours...';
-            submitBtn.disabled = true;
-
-            const data = new FormData(form);
-
-            try {
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: data,
-                    headers: { 'Accept': 'application/json' }
-                });
-
-                if (response.ok) {
-                    form.reset();
-                    document.getElementById('contactModal').classList.add('hidden');
-                    document.getElementById('successModal').classList.remove('hidden');
-                } else {
-                    alert("Oups ! Une erreur est survenue lors de l'envoi. Veuillez réessayer.");
-                }
-            } catch (error) {
-                alert("Impossible de contacter le serveur. Vérifiez votre connexion internet.");
-            } finally {
-                submitBtn.innerText = originalText;
-                submitBtn.disabled = false;
-            }
-            
-            return false;
-        }
-    </script>
-
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <p style="margin:0 0 6px"><strong style="color:#fff">SEN'Diabète</strong> · Dakar, Sénégal</p>
+      <p style="margin:0">NINEA 008948690 · © 2026 SEN'Diabète</p>
+    </div>
+    <ul>
+      <li><a href="mailto:contact@sen-diabete.com">contact@sen-diabete.com</a></li>
+      <li><a href="https://wa.me/221771657172">WhatsApp : +221 77 165 71 72</a></li>
+    </ul>
+    <ul>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>

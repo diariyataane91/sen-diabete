@@ -1,89 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Politique de Confidentialité - SEN'Diabète</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité — SEN'Diabète</title>
+<meta name="description" content="Comment SEN'Diabète protège les données des patients et des soignants : hébergement à Dakar, loi n° 2008-12, vos droits.">
+<link rel="icon" href="assets/logo-sen-diabete.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
-    <!-- Navbar -->
-    <nav class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition">
-                <img src="https://i.postimg.cc/h4xvsywC/Logo-V2.png" alt="SEN'Diabète Logo" class="h-10 w-auto object-contain">
-                <span class="text-xl font-bold text-blue-900">SEN'Diabète</span>
-            </a>
-            <div class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
-                <a href="index.html" class="hover:text-blue-600 transition">Retour à l'accueil</a>
-            </div>
-        </div>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img src="assets/logo-sen-diabete.png" alt=""><span>SEN'Diabète</span></a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html#comment">Comment ça marche</a></li>
+        <li><a href="demo.html">La démo</a></li>
+        <li><a href="pilote.html">Le pilote</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <!-- Contenu de la politique -->
-    <main class="max-w-4xl mx-auto px-4 py-16">
-        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-100">
-            <h1 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Politique de Confidentialité</h1>
-            <p class="text-slate-600 mb-10 pb-6 border-b border-slate-100 italic">
-                Conformément à la loi n° 2008-12 du 25 janvier 2008, SEN'Diabète s'engage à protéger vos données personnelles.
-            </p>
+<main id="contenu">
+<section>
+  <div class="wrap prose">
+    <h1 style="font-size:clamp(30px,4vw,42px);line-height:1.15;margin:0 0 8px">Politique de confidentialité</h1>
+    <p class="note">Dernière mise à jour : 7 décembre 2026</p>
 
-            <div class="space-y-8">
-                <!-- Section 1 -->
-                <section>
-                    <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                        <span class="text-emerald-500">01</span> Données collectées
-                    </h2>
-                    <p class="text-slate-600">Identité, numéro de téléphone et données de santé (glycémie/tension).</p>
-                </section>
+    <h2>Qui est responsable de vos données</h2>
+    <p>SEN'Diabète (NINEA 008948690), Dakar, Sénégal, représentée par Diariyata Ndiaye, fondatrice. Contact : <a href="mailto:contact@sen-diabete.com">contact@sen-diabete.com</a>.</p>
+    <p>Nous traitons les données personnelles conformément à la loi n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel.</p>
 
-                <!-- Section 2 -->
-                <section>
-                    <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                        <span class="text-emerald-500">02</span> Finalité du traitement
-                    </h2>
-                    <p class="text-slate-600">Suivi médical par votre médecin traitant.</p>
-                </section>
+    <h2>Les données que nous traitons</h2>
+    <ul>
+      <li><strong>Patients</strong> : identité, numéro de téléphone, mesures de glycémie et de tension envoyées par code USSD, et SMS urgents que leur envoient leurs soignants.</li>
+      <li><strong>Soignants et structures de soins</strong> : nom, fonction, coordonnées professionnelles.</li>
+      <li><strong>Personnes qui nous contactent</strong> : les informations saisies dans le formulaire de pilote ou envoyées par email ou WhatsApp.</li>
+    </ul>
+    <p>La démo du site utilise uniquement des données fictives.</p>
 
-                <!-- Section 3 -->
-                <section>
-                    <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                        <span class="text-emerald-500">03</span> Hébergement et transfert
-                    </h2>
-                    <p class="text-slate-600">Les données sont hébergées au Sénégal chez Orange Business (Dakar) et ne font l’objet d’aucun transfert vers un pays tiers.</p>
-                </section>
+    <h2>Pourquoi nous les utilisons</h2>
+    <ul>
+      <li>Transmettre au médecin du patient les mesures envoyées entre deux consultations.</li>
+      <li>Permettre aux soignants de prévenir un patient par SMS en cas d'urgence.</li>
+      <li>Gérer l'accès des soignants à leur tableau de bord.</li>
+      <li>Répondre aux demandes de contact et de pilote.</li>
+    </ul>
+    <p>Un patient n'est inclus qu'avec son consentement, recueilli par sa structure de soins. SEN'Diabète ne pose pas de diagnostic et ne modifie aucun traitement. Nous ne vendons aucune donnée et ne faisons aucune publicité à partir de vos données.</p>
 
-                <!-- Section 4 -->
-                <section>
-                    <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                        <span class="text-emerald-500">04</span> Sous-traitants
-                    </h2>
-                    <p class="text-slate-600">LAfricaMobile (envoi des SMS/USSD) et Orange Business (hébergement), liés par des clauses de confidentialité.</p>
-                </section>
+    <h2>Qui y a accès</h2>
+    <ul>
+      <li>Le médecin et l'équipe de soins du patient.</li>
+      <li>Nos sous-traitants, liés par des clauses de confidentialité : Orange Business, pour l'hébergement, et LAfricaMobile, pour le service USSD et l'envoi des SMS.</li>
+    </ul>
 
-                <!-- Section 5 -->
-                <section>
-                    <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                        <span class="text-emerald-500">05</span> Vos droits
-                    </h2>
-                    <p class="text-slate-600 mb-2">Accès, rectification et opposition. Vous pouvez arrêter le service à tout moment par SMS (« STOP »).</p>
-                    <p class="text-slate-600 font-semibold mt-4">Contact pour l’exercice de vos droits :</p>
-                    <a href="mailto:contact@sen-diabete.com" class="text-blue-600 hover:underline">contact@sen-diabete.com</a>
-                </section>
-            </div>
-        </div>
-    </main>
+    <h2>Où elles sont hébergées</h2>
+    <p>Les données des patients sont hébergées au Sénégal, chez Orange Business à Dakar, sans transfert hors du Sénégal.</p>
+    <p>Les échanges de prise de contact (email, WhatsApp) passent par les services de messagerie que nous utilisons et que vous utilisez.</p>
 
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-300 py-8 text-center text-sm">
-        <p>© 2026 SEN'Diabète - NINEA : 008948690</p>
-        <p class="mt-2 text-slate-400">Sénégal</p>
-    </footer>
+    <h2>Combien de temps nous les gardons</h2>
+    <p>Les durées de conservation sont en cours de validation. Elles seront publiées sur cette page avant l'inclusion des premiers patients. Vous pouvez demander à tout moment la suppression de vos données de contact en écrivant à <a href="mailto:contact@sen-diabete.com">contact@sen-diabete.com</a>.</p>
 
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression, et vous opposer à leur traitement, en écrivant à <a href="mailto:contact@sen-diabete.com">contact@sen-diabete.com</a>.</p>
+    <p>Un patient peut arrêter le service à tout moment, en prévenant sa structure de soins ou en écrivant à <a href="mailto:contact@sen-diabete.com">contact@sen-diabete.com</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <p style="margin:0 0 6px"><strong style="color:#fff">SEN'Diabète</strong> · Dakar, Sénégal</p>
+      <p style="margin:0">NINEA 008948690 · © 2026 SEN'Diabète</p>
+    </div>
+    <ul>
+      <li><a href="mailto:contact@sen-diabete.com">contact@sen-diabete.com</a></li>
+      <li><a href="https://wa.me/221771657172">WhatsApp : +221 77 165 71 72</a></li>
+    </ul>
+    <ul>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>

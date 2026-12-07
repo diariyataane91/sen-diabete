@@ -1,96 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>À propos - SEN'Diabète</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style> body { font-family: 'Inter', sans-serif; } </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos — SEN'Diabète</title>
+<meta name="description" content="SEN'Diabète a été fondé par Diariyata Ndiaye, infirmière, pour simplifier le suivi des patients diabétiques et hypertendus entre deux consultations.">
+<link rel="icon" href="assets/logo-sen-diabete.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
-    <!-- Navbar -->
-    <nav class="bg-white shadow-sm sticky top-0 z-40">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition">
-                <img src="https://i.postimg.cc/h4xvsywC/Logo-V2.png" alt="SEN'Diabète Logo" class="h-10 w-auto object-contain">
-                <span class="text-xl font-bold text-blue-900">SEN'Diabète</span>
-            </a>
-            <div class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
-                <a href="index.html#solution" class="hover:text-blue-600 transition">Notre Solution</a>
-                <a href="index.html#comment" class="hover:text-blue-600 transition">Comment ça marche</a>
-                <a href="a-propos.html" class="text-blue-600 font-semibold transition">À propos</a>
-                <a href="confidentialite.html" class="hover:text-blue-600 transition">Confidentialité</a>
-            </div>
-            <button onclick="window.location.href='index.html'" class="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition">
-                Nous contacter
-            </button>
-        </div>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img src="assets/logo-sen-diabete.png" alt=""><span>SEN'Diabète</span></a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html#comment">Comment ça marche</a></li>
+        <li><a href="demo.html">La démo</a></li>
+        <li><a href="pilote.html">Le pilote</a></li>
+        <li><a href="a-propos.html" aria-current="page">À propos</a></li>
+        <li><a class="btn btn-primary" href="pilote.html">Réserver une place de pilote</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <!-- Contenu principal -->
-    <main class="flex-grow max-w-4xl mx-auto px-4 py-16">
-        
-        <!-- En-tête -->
-        <div class="text-center mb-16">
-            <span class="text-emerald-600 font-semibold tracking-wide uppercase text-sm mb-4 block">Notre Histoire</span>
-            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">L'expertise du terrain au service de la technologie.</h1>
-            <p class="text-xl text-blue-600 font-semibold italic">"Aux bons outils, les bons ouvriers."</p>
-        </div>
+<main id="contenu">
 
-        <!-- Article -->
-        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-100 space-y-8 text-lg text-slate-600 leading-relaxed">
-            
-            <p>
-                Je suis <strong class="text-slate-900">infirmière avec plusieurs années d'expérience</strong>. Aujourd'hui installée au Sénégal, mon objectif est simple : apporter mon aide aux professionnels de santé de mon pays.
-            </p>
+<section class="hero hero-small">
+  <div class="wrap founder">
+    <img class="avatar" src="assets/photo-diariyata.jpg" alt="Diariyata Ndiaye, fondatrice de SEN'Diabète" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar-fallback',textContent:'DN'}))">
+    <div>
+      <p class="eyebrow">À propos</p>
+      <h1 style="margin-bottom:8px">Diariyata Ndiaye, infirmière et fondatrice de SEN'Diabète</h1>
+      <p class="lead" style="margin:0">J'ai créé SEN'Diabète pour que le suivi entre deux consultations ne dépende plus d'un smartphone, ni de photos perdues dans WhatsApp.</p>
+    </div>
+  </div>
+</section>
 
-            <p>
-                Avant de concevoir la moindre ligne de code pour <strong>SEN'Diabète</strong>, j'ai passé des mois à écouter, observer et comprendre l'écosystème sénégalais. J'ai fait des visites terrain, j'ai suivi l'actualité du système de santé, et surtout, j'ai échangé avec ceux qui sont en première ligne.
-            </p>
+<section>
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2 style="margin-top:0">Pourquoi ce projet</h2>
+      <p>Avant de concevoir l'outil, j'ai mené des visites de terrain et des échanges avec des soignants au Sénégal. Partout, le même constat : entre deux consultations, les chiffres des patients diabétiques et hypertendus arrivent par WhatsApp, en photos de carnets ou par téléphone. Les informations se dispersent, et le soignant passe du temps à les retrouver.</p>
+      <p>Beaucoup de patients n'ont pas de smartphone. SEN'Diabète leur permet d'envoyer leur glycémie et leur tension par code USSD, sans internet. Le médecin retrouve tout au même endroit avant le rendez-vous, peut prévenir un patient par SMS en cas d'urgence, et reste seul à décider du traitement.</p>
+      <p>En 2022, le projet a reçu le 2e prix POESAM (Prix Orange de l'entrepreneur social) au Sénégal.</p>
+    </div>
+    <div>
+      <h2>Nos engagements</h2>
+      <ul class="checks">
+        <li>Inclure les patients sans smartphone ni connexion internet</li>
+        <li>Laisser chaque décision médicale au médecin</li>
+        <li>Héberger les données au Sénégal, chez Orange Business à Dakar</li>
+        <li>Rendre aux soignants le contrôle de leurs données</li>
+        <li>Permettre au patient d'arrêter à tout moment, en prévenant sa structure de soins</li>
+      </ul>
+      <h3>Nos partenaires techniques</h3>
+      <ul class="checks">
+        <li>Orange Business : hébergement des données à Dakar</li>
+        <li>LAfricaMobile : service USSD pour les patients et envoi des SMS urgents des soignants</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-            <!-- Bloc Verbatims -->
-            <div class="my-10 space-y-4">
-                <p class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Ce que les soignants m'ont confié :</p>
-                
-                <blockquote class="border-l-4 border-blue-500 pl-4 py-2 bg-slate-50 rounded-r-lg italic text-slate-700">
-                    « Je passe mes soirées à chercher les chiffres de mes patients dans WhatsApp. C'est épuisant. »
-                </blockquote>
-                
-                <blockquote class="border-l-4 border-blue-500 pl-4 py-2 bg-slate-50 rounded-r-lg italic text-slate-700">
-                    « Entre les photos de carnets illisibles et les appels, je n'ai plus de temps pour le soin. »
-                </blockquote>
-                
-                <blockquote class="border-l-4 border-blue-500 pl-4 py-2 bg-slate-50 rounded-r-lg italic text-slate-700">
-                    « J'ai l'impression d'être un standard téléphonique, pas un médecin. »
-                </blockquote>
-            </div>
+<section class="alt">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Échangeons</h2>
+        <p>Vous êtes médecin, directeur de clinique ou acteur de la santé au Sénégal ? Écrivez-moi directement.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-wa" href="https://wa.me/221771657172?text=Bonjour%20Diariyata%2C%20je%20souhaite%20%C3%A9changer%20sur%20SEN%27Diab%C3%A8te.">WhatsApp : +221 77 165 71 72</a>
+        <a class="btn btn-light" href="mailto:diariyata@sen-diabete.com">diariyata@sen-diabete.com</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <p>
-                C'est de ce constat qu'est né <strong>SEN'Diabète</strong>. L'outil a connu plusieurs versions. À chaque fois, je l'ai confronté à votre réalité pour qu'il <strong>colle parfaitement au contexte sénégalais</strong>.
-            </p>
+</main>
 
-            <p>
-                Aujourd'hui, en tant que fondatrice, je vous propose une plateforme qui a été pensée <em>avec</em> vous, pour vous. Un outil qui respecte vos méthodes de travail, qui s'adapte à tous vos patients (même ceux sans smartphone), et qui vous redonne le contrôle de la data.
-            </p>
-
-            <div class="pt-8 mt-8 border-t border-slate-100 text-center">
-                <p class="text-2xl font-bold text-slate-900 mb-6">
-                    Parce que de bons soignants méritent de bons outils.
-                </p>
-                <a href="index.html" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition shadow-md">
-                    Découvrir la solution
-                </a>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-300 py-8 text-center text-sm mt-auto">
-        <p>© 2026 SEN'Diabète - NINEA : 008948690</p>
-        <p class="mt-2 text-slate-400">Dakar, Sénégal</p>
-    </footer>
-
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <p style="margin:0 0 6px"><strong style="color:#fff">SEN'Diabète</strong> · Dakar, Sénégal</p>
+      <p style="margin:0">NINEA 008948690 · © 2026 SEN'Diabète</p>
+    </div>
+    <ul>
+      <li><a href="mailto:contact@sen-diabete.com">contact@sen-diabete.com</a></li>
+      <li><a href="https://wa.me/221771657172">WhatsApp : +221 77 165 71 72</a></li>
+    </ul>
+    <ul>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>
