@@ -1,318 +1,431 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Démo Espace Médecin - SEN'Diabète</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style> body { font-family: 'Inter', sans-serif; } </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo interactive — SEN'Diabète</title>
+<meta name="description" content="Essayez SEN'Diabète : envoyez une glycémie ou une tension par code USSD, voyez la mesure arriver dans l'espace médecin, et envoyez un SMS urgent au patient. Données fictives.">
+<link rel="icon" href="assets/logo-sen-diabete.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.banner-fictif{background:#FFF1C2;color:#4A3B00;text-align:center;padding:10px 16px;font-weight:500;font-size:16px}
+.demo-intro{padding:40px 0 8px}
+.demo-intro h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px}
+.demo-grid{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:32px;align-items:start;padding:24px 0 56px}
+@media (max-width:860px){.demo-grid{grid-template-columns:minmax(0,1fr)}}
+.col-title{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--violet);margin:0 0 10px}
+.sim{background:#0F172A;border-radius:34px;padding:14px;box-shadow:0 18px 40px rgba(20,16,50,.25);max-width:360px}
+.sim-screen{background:#fff;border-radius:24px;overflow:hidden}
+.panel{padding:16px}
+.sim-title{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600;color:var(--indigo)}
+.inbox{border-top:1px solid var(--line);padding:14px 16px 16px}
+.inbox h3{font-size:15px;margin:0 0 8px;color:var(--gray);font-weight:600}
+.inbox-list{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:92%;padding:9px 13px;border-radius:16px;font-size:16px;line-height:1.35}
+.msg small{display:block;font-size:12px;color:var(--gray);margin-bottom:2px;font-weight:600}
+.msg.urgent{background:#FEF2F2;border-left:4px solid var(--drop)}
+.msg.flash{animation:flash 1.2s ease-out}
+@keyframes flash{from{box-shadow:0 0 0 6px rgba(232,38,63,.35)}to{box-shadow:0 0 0 0 rgba(232,38,63,0)}}
+@media (prefers-reduced-motion:reduce){.msg.flash{animation:none}}
+.msg.in{align-self:flex-start;background:var(--bg);border-bottom-left-radius:4px}
+.ussd-screen{background:#EEF1E7;color:#1B2410;font-family:ui-monospace,Menlo,Consolas,monospace;border-radius:12px;padding:16px;min-height:200px;white-space:pre-line;font-size:16px;line-height:1.5}
+.ussd-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ussd-actions input{flex:1 1 120px;min-width:0}
+.hint{font-size:14px;color:var(--gray);margin:10px 0 0}
+.dash{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dash-head h2{font-size:22px;margin:0}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.sms-box{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.sms-box h3{font-size:18px;margin:0 0 4px}
+.sms-grid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px;margin-top:10px}
+@media (max-width:600px){.sms-grid{grid-template-columns:minmax(0,1fr)}}
+.sms-grid label{font-size:14px;font-weight:600;color:var(--gray);display:block;margin-bottom:4px}
+.sms-grid select,.sms-grid textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+.sms-grid textarea{min-height:84px;resize:vertical}
+.sms-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.sms-status{font-size:15px;color:#145A32;margin:0}
+.pill.new{background:#D9F2E3;color:#145A32;margin-left:6px}
+table.mesures{width:100%;border-collapse:collapse;min-width:560px}
+table.mesures th,table.mesures td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:16px}
+table.mesures th{font-size:14px;color:var(--gray);font-weight:600}
+table.mesures tr.flash td{background:#F2FBF5}
+.link-btn{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:500;cursor:pointer;color:var(--indigo)}
+.link-btn:hover{border-color:var(--indigo)}
+dialog{border:0;border-radius:20px;padding:0;max-width:520px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(20,16,50,.5)}
+.dlg{padding:24px}
+.dlg h2{font-size:24px;margin:0 0 4px}
+.dlg h3{font-size:18px;margin:20px 0 8px}
+.dlg ul{list-style:none;padding:0;margin:0}
+.dlg li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dlg .close-row{display:flex;justify-content:flex-end;margin-top:20px}
+</style>
 </head>
-<body class="bg-slate-100 text-slate-800 flex h-screen overflow-hidden">
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<p class="banner-fictif" role="note">Démonstration : toutes les données de cette page sont fictives. Aucun vrai patient.</p>
 
-    <!-- Sidebar -->
-    <aside class="w-64 bg-slate-900 text-white flex-col hidden md:flex">
-        <div class="h-16 flex items-center gap-3 px-6 border-b border-slate-800">
-            <img src="https://i.postimg.cc/h4xvsywC/Logo-V2.png" alt="Logo" class="h-8 w-auto bg-white rounded-full p-1">
-            <span class="font-bold">SEN'Diabète</span>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img src="assets/logo-sen-diabete.png" alt=""><span>SEN'Diabète</span></a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html#comment">Comment ça marche</a></li>
+        <li><a href="demo.html" aria-current="page">La démo</a></li>
+        <li><a href="pilote.html">Le pilote</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a class="btn btn-primary" href="pilote.html">Réserver une place de pilote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="wrap demo-intro">
+    <h1>Démo : du téléphone du patient au tableau du médecin</h1>
+    <p class="sub" style="margin:0">À gauche, le téléphone d'Awa, une patiente fictive : elle envoie ses mesures par code USSD, et la mesure apparaît aussitôt à droite, dans l'espace médecin. Le SMS est réservé aux soignants : depuis l'espace médecin, envoyez un SMS urgent à Awa et regardez-le arriver sur son téléphone.</p>
+  </div>
+
+  <div class="wrap demo-grid">
+    <!-- Téléphone du patient -->
+    <div>
+      <p class="col-title">Côté patient</p>
+      <div class="sim">
+        <div class="sim-screen">
+          <div class="sim-title"><span>Téléphone d'Awa (fictive)</span><span class="note">USSD</span></div>
+          <div id="panel-ussd" class="panel">
+            <div id="ussd-screen" class="ussd-screen" aria-live="polite"></div>
+            <form id="ussd-form" class="ussd-actions">
+              <label for="ussd-input" class="skip">Votre réponse</label>
+              <input id="ussd-input" type="text" inputmode="text" autocomplete="off">
+              <button id="ussd-btn" class="btn btn-dark" type="submit">Appeler</button>
+              <button id="ussd-cancel" class="btn btn-ghost" type="button">Annuler</button>
+            </form>
+            <p class="hint">Code USSD mutualisé de démonstration : <strong>#2121</strong>. Chaque patient reçoit les consignes lors de son inscription.</p>
+          </div>
+          <div class="inbox">
+            <h3>SMS reçus</h3>
+            <div id="inbox" class="inbox-list" aria-live="polite">
+              <p id="inbox-vide" class="hint" style="margin:0">Aucun SMS. Le patient reçoit un SMS seulement quand un soignant le prévient d'une urgence.</p>
+            </div>
+          </div>
         </div>
-        <nav class="flex-1 py-6 px-4 space-y-2">
-            <a href="#" class="block px-4 py-2 bg-blue-600 rounded-lg text-sm font-medium">Tableau de bord</a>
-            <a href="#" class="block px-4 py-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg text-sm font-medium">Mes Patients</a>
-        </nav>
-        
-        <!-- Bouton Retour en bas de la Sidebar -->
-        <div class="p-4 border-t border-slate-800">
-            <a href="index.html" class="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition">
-                <span>←</span> Retour au site
-            </a>
-        </div>
-    </aside>
-
-    <!-- Main Content -->
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
-        <!-- Topbar -->
-        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-6 z-10">
-            <div class="flex items-center gap-4">
-                <!-- BOUTON RETOUR AU SITE (Visible sur mobile et desktop) -->
-                <a href="index.html" class="flex items-center gap-2 bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-slate-200 transition">
-                    <span>←</span> Quitter la démo
-                </a>
-                <h2 class="text-lg font-semibold text-slate-800 hidden md:block">Espace Médecin (Démo Interactive)</h2>
-            </div>
-            
-            <div class="flex items-center gap-3">
-                <span class="text-sm text-slate-500 hidden md:block">Dr. Diariyata</span>
-                <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">D</div>
-            </div>
-        </header>
-
-        <!-- Dashboard Content -->
-        <main class="flex-1 overflow-y-auto p-6">
-            
-            <!-- Bandeau Mode Démo -->
-            <div class="mb-6 bg-blue-50 border border-blue-200 p-4 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
-                <div>
-                    <h4 class="font-bold text-blue-900 text-sm">Mode Démonstration</h4>
-                    <p class="text-xs text-blue-700">Cliquez pour simuler la réception d'un SMS d'un patient.</p>
-                </div>
-                <button onclick="simulateSMS()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 shadow-sm transition w-full md:w-auto">
-                    📩 Simuler un SMS
-                </button>
-            </div>
-
-            <!-- Table -->
-            <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-                <div class="p-4 border-b border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <h3 class="font-bold text-slate-800">Dernières mesures reçues</h3>
-                    <input type="text" id="searchInput" placeholder="Rechercher un patient..." class="px-3 py-1 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-blue-500 w-full md:w-64">
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
-                            <tr>
-                                <th class="px-4 py-3 font-medium">Patient</th>
-                                <th class="px-4 py-3 font-medium">Téléphone</th>
-                                <th class="px-4 py-3 font-medium">Type</th>
-                                <th class="px-4 py-3 font-medium">Valeur</th>
-                                <th class="px-4 py-3 font-medium">Date</th>
-                                <th class="px-4 py-3 font-medium">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tableBody">
-                            <!-- Données injectées par JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </main>
+      </div>
     </div>
 
-    <!-- MODALE DOSSIER PATIENT -->
-    <div id="patientModal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-60 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 relative shadow-2xl">
-            <button onclick="document.getElementById('patientModal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 font-bold text-xl">✕</button>
-            
-            <h3 class="text-2xl font-bold text-slate-800 mb-1" id="modalPatientName">Nom du patient</h3>
-            <p class="text-sm text-slate-500 mb-6" id="modalPatientPhone">Téléphone</p>
-
-            <div class="mb-6 h-64 bg-slate-50 rounded-xl p-4 border border-slate-100 relative">
-                <canvas id="evolutionChart"></canvas>
-            </div>
-
-            <div class="flex flex-col md:flex-row justify-end gap-3 mt-6">
-                <!-- Remplacez l'ancien bouton PDF par celui-ci -->
-                <button onclick="openLeadModal()" class="bg-slate-100 text-slate-700 px-5 py-2 rounded-lg font-semibold hover:bg-slate-200 transition">
-                    📄 Exporter le dossier (PDF)
-                </button>
-                <button onclick="document.getElementById('patientModal').classList.add('hidden')" class="bg-blue-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
-                    Fermer
-                </button>
-            </div>
+    <!-- Espace médecin -->
+    <div>
+      <p class="col-title">Côté médecin</p>
+      <div class="dash">
+        <div class="dash-head">
+          <h2>SEN'Diabète-Suivi · espace médecin (démo)</h2>
+          <span class="note">Dernières mesures reçues</span>
         </div>
-    </div>
+        <div class="table-scroll" style="border:0">
+          <table class="mesures">
+            <thead><tr><th>Patient</th><th>Mesure</th><th>Valeur</th><th>Reçue</th><th><span class="skip">Action</span></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="hint">Toutes les mesures arrivent par code USSD. Le médecin consulte l'historique avant le rendez-vous, interprète seul les mesures et décide seul du traitement.</p>
 
-    <script>
-        let mockData = [
-            { id: 1, name: "Jean Test", phone: "77 000 00 01", type: "Glycémie", value: "1.35", date: "Aujourd'hui, 08:30", isAlert: true },
-            { id: 2, name: "Awa Diop", phone: "77 000 00 02", type: "Glycémie", value: "0.95", date: "Aujourd'hui, 07:15", isAlert: false },
-            { id: 3, name: "Moussa Fall", phone: "77 000 00 03", type: "Tension", value: "140/90", date: "Hier, 19:00", isAlert: true },
-            { id: 4, name: "Awa Diop", phone: "77 000 00 02", type: "Glycémie", value: "0.65", date: "Hier, 08:00", isAlert: true },
-            { id: 5, name: "Jean Test", phone: "77 000 00 01", type: "Glycémie", value: "1.05", date: "Avant-hier, 08:15", isAlert: false }
-        ];
-
-        const tableBody = document.getElementById('tableBody');
-        const searchInput = document.getElementById('searchInput');
-        let chartInstance = null;
-
-        function renderTable(data) {
-            tableBody.innerHTML = '';
-            data.forEach(row => {
-                let isAlert = false;
-                if (row.type === 'Glycémie') {
-                    const val = parseFloat(row.value);
-                    isAlert = (val < 0.70 || val >= 1.26);
-                } else if (row.type === 'Tension') {
-                    isAlert = row.value.includes('140') || row.value.includes('150') || row.value.includes('160');
-                }
-
-                const badgeColor = isAlert ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700';
-                const textColor = isAlert ? 'text-red-600' : 'text-slate-800';
-
-                tableBody.innerHTML += `
-                    <tr class="border-b border-slate-50 hover:bg-slate-50 transition">
-                        <td class="px-4 py-3 font-medium text-slate-800">${row.name}</td>
-                        <td class="px-4 py-3 text-slate-500">${row.phone}</td>
-                        <td class="px-4 py-3 text-slate-500">${row.type}</td>
-                        <td class="px-4 py-3 font-bold ${textColor}">${row.value} ${row.type === 'Glycémie' ? 'g/L' : 'mmHg'}</td>
-                        <td class="px-4 py-3 text-slate-500">${row.date}</td>
-                        <td class="px-4 py-3">
-                            <button onclick="openPatientFile('${row.name}', '${row.phone}', '${row.type}')" class="text-blue-600 hover:underline text-xs font-semibold">Ouvrir dossier</button>
-                        </td>
-                    </tr>
-                `;
-            });
-        }
-
-        function openPatientFile(name, phone, type) {
-            document.getElementById('modalPatientName').innerText = name;
-            document.getElementById('modalPatientPhone').innerText = "Tél : " + phone;
-            document.getElementById('patientModal').classList.remove('hidden');
-
-            const ctx = document.getElementById('evolutionChart').getContext('2d');
-            if (chartInstance) { chartInstance.destroy(); }
-
-            const isTension = type === 'Tension';
-            
-            chartInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
-                    datasets: [{
-                        label: isTension ? 'Tension Systolique (mmHg)' : 'Glycémie (g/L)',
-                        data: isTension ? [130, 135, 145, 140, 138, 140] : [0.90, 1.10, 0.85, 1.30, 1.15, 1.05],
-                        borderColor: '#2563eb', 
-                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
-                        tension: 0.4,
-                        fill: true,
-                        pointBackgroundColor: function(context) {
-                            const value = context.raw;
-                            if (isTension) {
-                                return value > 140 ? '#ef4444' : '#10b981';
-                            } else {
-                                return (value < 0.70 || value >= 1.26) ? '#ef4444' : '#10b981';
-                            }
-                        },
-                        pointRadius: 6,
-                        pointBorderWidth: 2,
-                        pointBorderColor: '#ffffff'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { 
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    let label = context.dataset.label || '';
-                                    if (label) { label += ': '; }
-                                    if (context.parsed.y !== null) {
-                                        label += context.parsed.y + (isTension ? ' mmHg' : ' g/L');
-                                    }
-                                    return label;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: false,
-                            suggestedMin: isTension ? 80 : 0.5,
-                            suggestedMax: isTension ? 180 : 1.6
-                        }
-                    }
-                }
-            });
-        }
-
-        function simulateSMS() {
-            const randomGlycemies = ["0.85", "1.15", "0.65", "1.35", "0.95", "1.40"];
-            const randomValue = randomGlycemies[Math.floor(Math.random() * randomGlycemies.length)];
-            
-            const newRow = { 
-                id: Date.now(), 
-                name: "Jean Test", 
-                phone: "77 000 00 01", 
-                type: "Glycémie", 
-                value: randomValue, 
-                date: "À l'instant", 
-                isAlert: (parseFloat(randomValue) < 0.70 || parseFloat(randomValue) >= 1.26)
-            };
-            mockData.unshift(newRow);
-            renderTable(mockData);
-            
-            alert(`📩 Nouveau SMS reçu ! Glycémie : ${randomValue} g/L`);
-        }
-
-        searchInput.addEventListener('input', (e) => {
-            const searchTerm = e.target.value.toLowerCase();
-            const filteredData = mockData.filter(row => 
-                row.name.toLowerCase().includes(searchTerm) || row.phone.includes(searchTerm)
-            );
-            renderTable(filteredData);
-        });
-
-        renderTable(mockData);
-    </script>
-    <!-- MODALE DE CAPTURE DE LEADS (S'affiche au clic sur PDF) -->
-<div id="leadModal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-70 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
-        <button onclick="document.getElementById('leadModal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 font-bold text-xl">✕</button>
-        
-        <h3 class="text-xl font-bold text-slate-900 mb-2">Recevez ce dossier par email</h3>
-        <p class="text-sm text-slate-600 mb-6">Laissez-nous vos coordonnées pour recevoir une version pilote de SEN'Diabète et ce dossier médical au format PDF.</p>
-
-        <!-- REMPLACEZ L'URL PAR VOTRE NOUVEAU FORMSPREE DÉDIÉ AUX LEADS -->
-        <form action="https://formspree.io/f/VOTRE_NOUVEAU_ID" method="POST" onsubmit="handleLeadSubmit(event)" class="space-y-4">
+        <form id="sms-form" class="sms-box">
+          <h3>Envoyer un SMS urgent à un patient</h3>
+          <p class="hint" style="margin:0">Réservé aux soignants. SEN'Diabète n'est pas un service d'urgence : en cas d'urgence vitale, appelez le SAMU au 1515.</p>
+          <div class="sms-grid">
             <div>
-                <input type="text" name="nom" placeholder="Votre nom" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
+              <label for="sms-patient">Patient</label>
+              <select id="sms-patient">
+                <option value="awa">Awa (fictive)</option>
+                <option value="moussa">Moussa (fictif)</option>
+                <option value="fatou">Fatou (fictive)</option>
+              </select>
             </div>
             <div>
-                <input type="text" name="structure" placeholder="Nom de votre structure / clinique" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
+              <label for="sms-texte">Message</label>
+              <textarea id="sms-texte" maxlength="160">Bonjour Awa, merci de rappeler le cabinet aujourd'hui au sujet de votre dernière mesure.</textarea>
             </div>
-            <div>
-                <input type="email" name="email" placeholder="Votre email professionnel" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 text-sm">
-            </div>
-            <button type="submit" id="lead-btn" class="w-full bg-emerald-500 text-white py-3 rounded-lg font-semibold hover:bg-emerald-600 transition shadow-sm">
-                Recevoir le dossier et tester le pilote
-            </button>
+          </div>
+          <div class="sms-actions">
+            <button class="btn btn-primary" type="submit">Envoyer le SMS urgent</button>
+            <p id="sms-status" class="sms-status" aria-live="polite"></p>
+          </div>
         </form>
+      </div>
     </div>
-</div>
+  </div>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Et avec vos vrais patients ?</h2>
+          <p>3 places de pilote gratuit de 60 jours sont ouvertes pour des cabinets et cliniques à Dakar. Écrivez <strong>PILOTE</strong> sur WhatsApp au +221 77 165 71 72.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-wa" href="https://wa.me/221771657172?text=PILOTE%20%E2%80%94%20Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20place%20de%20pilote%20SEN%27Diab%C3%A8te.">Écrire PILOTE sur WhatsApp</a>
+          <a class="btn btn-light" href="pilote.html">Voir les conditions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dossier" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <h2 id="dlg-title">Patient</h2>
+    <p id="dlg-tel" class="note" style="margin:0"></p>
+    <h3>Glycémie</h3>
+    <ul id="dlg-g"></ul>
+    <h3>Tension</h3>
+    <ul id="dlg-t"></ul>
+    <p class="hint">Données fictives.</p>
+    <div class="close-row" style="gap:10px;flex-wrap:wrap"><button id="dlg-sms" class="btn btn-ghost" type="button">SMS urgent</button><button id="dlg-close" class="btn btn-dark" type="button">Fermer</button></div>
+  </div>
+</dialog>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <p style="margin:0 0 6px"><strong style="color:#fff">SEN'Diabète</strong> · Dakar, Sénégal</p>
+      <p style="margin:0">NINEA 008948690 · © 2026 SEN'Diabète</p>
+    </div>
+    <ul>
+      <li><a href="mailto:contact@sen-diabete.com">contact@sen-diabete.com</a></li>
+      <li><a href="https://wa.me/221771657172">WhatsApp : +221 77 165 71 72</a></li>
+    </ul>
+    <ul>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+    </ul>
+  </div>
+</footer>
 
 <script>
-    function openLeadModal() {
-        document.getElementById('leadModal').classList.remove('hidden');
+// ===== À MODIFIER : le vrai code USSD, quand le fournisseur l'aura confirmé =====
+var USSD_CODE = '#2121';
+var USSD_EST_UN_EXEMPLE = false; // passer à false une fois le vrai code saisi
+// ================================================================================
+
+var MIN = 60 * 1000;
+var now = Date.now();
+var patients = {
+  awa:    { nom: 'Awa (fictive)',    tel: '77 XXX XX 12', mesures: [
+            { type: 'G', valeur: '135 mg/dL', t: now - 180 * MIN },
+            { type: 'T', valeur: '135/85', t: now - 1500 * MIN } ] },
+  moussa: { nom: 'Moussa (fictif)',  tel: '76 XXX XX 47', mesures: [
+            { type: 'T', valeur: '150/95', t: now - 60 * MIN },
+            { type: 'T', valeur: '145/92', t: now - 2900 * MIN } ] },
+  fatou:  { nom: 'Fatou (fictive)',  tel: '78 XXX XX 03', mesures: [
+            { type: 'G', valeur: '98 mg/dL', t: now - 300 * MIN },
+            { type: 'G', valeur: '110 mg/dL', t: now - 4300 * MIN } ] }
+};
+var dernierAjout = null;
+
+function depuis(t) {
+  var m = Math.round((Date.now() - t) / MIN);
+  if (m < 1) return "à l'instant";
+  if (m < 60) return 'il y a ' + m + ' min';
+  var h = Math.round(m / 60);
+  if (h < 24) return 'il y a ' + h + ' h';
+  var j = Math.round(h / 24);
+  return 'il y a ' + j + ' j';
+}
+
+function el(tag, attrs, text) {
+  var e = document.createElement(tag);
+  if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function rendreTableau() {
+  var lignes = [];
+  Object.keys(patients).forEach(function (id) {
+    patients[id].mesures.forEach(function (m) { lignes.push({ id: id, m: m }); });
+  });
+  lignes.sort(function (a, b) { return b.m.t - a.m.t; });
+  var tbody = document.getElementById('rows');
+  tbody.textContent = '';
+  lignes.slice(0, 8).forEach(function (l) {
+    var tr = el('tr');
+    if (l.m === dernierAjout) tr.className = 'flash';
+    var tdNom = el('td', null, patients[l.id].nom);
+    if (l.m === dernierAjout) tdNom.appendChild(el('span', { 'class': 'pill new' }, 'Nouveau'));
+    tr.appendChild(tdNom);
+    tr.appendChild(el('td', null, l.m.type === 'G' ? 'Glycémie' : 'Tension'));
+    tr.appendChild(el('td', null, l.m.valeur));
+    tr.appendChild(el('td', null, depuis(l.m.t)));
+    var tdBtn = el('td');
+    var b = el('button', { 'class': 'link-btn', type: 'button' }, 'Historique');
+    b.addEventListener('click', function () { ouvrirDossier(l.id); });
+    tdBtn.appendChild(b);
+    tr.appendChild(tdBtn);
+    tbody.appendChild(tr);
+  });
+}
+
+var dossierOuvert = 'awa';
+function ouvrirDossier(id) {
+  dossierOuvert = id;
+  var p = patients[id];
+  document.getElementById('dlg-title').textContent = p.nom;
+  document.getElementById('dlg-tel').textContent = 'Téléphone : ' + p.tel;
+  ['G', 'T'].forEach(function (type) {
+    var ul = document.getElementById(type === 'G' ? 'dlg-g' : 'dlg-t');
+    ul.textContent = '';
+    var liste = p.mesures.filter(function (m) { return m.type === type; })
+                         .sort(function (a, b) { return b.t - a.t; });
+    if (!liste.length) { ul.appendChild(el('li', null, 'Aucune mesure')); return; }
+    liste.forEach(function (m) {
+      var li = el('li');
+      li.appendChild(el('span', null, m.valeur));
+      li.appendChild(el('span', { 'class': 'note' }, depuis(m.t)));
+      ul.appendChild(li);
+    });
+  });
+  var d = document.getElementById('dossier');
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+}
+document.getElementById('dlg-close').addEventListener('click', function () {
+  var d = document.getElementById('dossier');
+  if (d.close) d.close(); else d.removeAttribute('open');
+});
+
+function ajouterMesure(type, valeur) {
+  var m = { type: type, valeur: valeur, t: Date.now() };
+  patients.awa.mesures.push(m);
+  dernierAjout = m;
+  rendreTableau();
+}
+
+// Lecture d'une valeur saisie
+// Mêmes règles que l'application SEN'Diabète-Suivi
+function lireGlycemie(txt) {
+  var v = Number(String(txt).trim());
+  if (!Number.isInteger(v) || v < 20 || v > 600) return null;
+  return v;
+}
+function lireNombre(txt, min, max) {
+  var v = Number(String(txt).trim());
+  if (!Number.isInteger(v) || v < min || v > max) return null;
+  return v;
+}
+
+// ===== SMS urgent (soignant -> patient) =====
+var prenoms = { awa: 'Awa', moussa: 'Moussa', fatou: 'Fatou' };
+var selectPatient = document.getElementById('sms-patient');
+var texteSms = document.getElementById('sms-texte');
+var statut = document.getElementById('sms-status');
+function messageParDefaut(id) {
+  return 'Bonjour ' + prenoms[id] + ", merci de rappeler le cabinet aujourd'hui au sujet de votre dernière mesure.";
+}
+selectPatient.addEventListener('change', function () {
+  texteSms.value = messageParDefaut(selectPatient.value);
+  statut.textContent = '';
+});
+document.getElementById('sms-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var id = selectPatient.value;
+  var txt = texteSms.value.trim();
+  if (!txt) { statut.textContent = 'Écrivez un message.'; return; }
+  if (id === 'awa') {
+    var vide = document.getElementById('inbox-vide');
+    if (vide) vide.remove();
+    var bulle = el('div', { 'class': 'msg in urgent flash' });
+    bulle.appendChild(el('small', null, 'SMS urgent de votre cabinet · à l\'instant'));
+    bulle.appendChild(document.createTextNode(txt));
+    document.getElementById('inbox').prepend(bulle);
+    statut.textContent = 'SMS envoyé à Awa (fictive) : regardez son téléphone.';
+  } else {
+    statut.textContent = 'SMS envoyé à ' + patients[id].nom + ' (démo).';
+  }
+});
+document.getElementById('dlg-sms').addEventListener('click', function () {
+  var d = document.getElementById('dossier');
+  if (d.close) d.close(); else d.removeAttribute('open');
+  selectPatient.value = dossierOuvert;
+  texteSms.value = messageParDefaut(dossierOuvert);
+  statut.textContent = '';
+  document.getElementById('sms-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  texteSms.focus({ preventScroll: true });
+});
+
+// ===== USSD (mêmes textes que l'application, sans accents comme sur un vrai téléphone) =====
+var ussd = { etat: 'repos', haut: null, fin: '' };
+var ecran = document.getElementById('ussd-screen');
+var champ = document.getElementById('ussd-input');
+var bouton = document.getElementById('ussd-btn');
+function afficherUssd() {
+  var code = USSD_CODE + (USSD_EST_UN_EXEMPLE ? ' (exemple)' : '');
+  var textes = {
+    repos: 'Composez le code SEN\'Diabete :\n' + code,
+    menu:  'Bienvenue sur SEN\'Diabete. Que souhaitez-vous faire ?\n1. Envoyer une glycemie\n2. Envoyer une tension',
+    g:     'Entrez votre taux de glycemie en mg/dL (ex: 120) :',
+    t1:    'Entrez votre tension (ex: 130/80) :',
+    t2:    'Entrez le chiffre du bas de votre tension (ex: 80) :',
+    fin:   ussd.fin
+  };
+  ecran.textContent = (ussd.erreur ? ussd.erreur + '\n\n' : '') + textes[ussd.etat];
+  ussd.erreur = '';
+  var saisie = ussd.etat === 'menu' || ussd.etat === 'g' || ussd.etat === 't1' || ussd.etat === 't2';
+  champ.hidden = !saisie;
+  champ.value = { menu: '1', g: '120', t1: '130/80', t2: '80' }[ussd.etat] || '';
+  bouton.textContent = ussd.etat === 'repos' ? 'Appeler' : (saisie ? 'Envoyer' : 'Terminer');
+}
+document.getElementById('ussd-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = champ.value.trim();
+  if (ussd.etat === 'repos') { ussd.etat = 'menu'; }
+  else if (ussd.etat === 'menu') {
+    if (v === '1') ussd.etat = 'g';
+    else if (v === '2') ussd.etat = 't1';
+    else { ussd.fin = 'Choix invalide. Veuillez recomposer le code.'; ussd.etat = 'fin'; }
+  }
+  else if (ussd.etat === 'g') {
+    var vg = lireGlycemie(v);
+    if (vg) { ajouterMesure('G', vg + ' mg/dL'); ussd.fin = 'Merci. Glycemie de ' + vg + ' mg/dL enregistree.'; }
+    else ussd.fin = 'Valeur invalide. Entrez la glycemie en mg/dL, par exemple 120. Veuillez recomposer le code.';
+    ussd.etat = 'fin';
+  }
+  else if (ussd.etat === 't1') {
+    var nombres = v.match(/\d+/g) || [];
+    if (nombres.length === 1 && /^\d+$/.test(v)) {
+      ussd.haut = lireNombre(v, 50, 300);
+      if (ussd.haut) ussd.etat = 't2';
+      else { ussd.fin = 'Format invalide. Exemple : 130/80. Veuillez recomposer le code.'; ussd.etat = 'fin'; }
+    } else {
+      var h = nombres.length === 2 ? lireNombre(nombres[0], 50, 300) : null;
+      var bs = nombres.length === 2 ? lireNombre(nombres[1], 30, 200) : null;
+      if (h && bs && h > bs) {
+        ajouterMesure('T', h + '/' + bs);
+        ussd.fin = 'Merci. Tension de ' + h + '/' + bs + ' mmHg enregistree.';
+      } else ussd.fin = 'Format invalide. Exemple : 130/80. Veuillez recomposer le code.';
+      ussd.etat = 'fin';
     }
+  }
+  else if (ussd.etat === 't2') {
+    var bas = lireNombre(v, 30, 200);
+    if (bas && ussd.haut > bas) {
+      ajouterMesure('T', ussd.haut + '/' + bas);
+      ussd.fin = 'Merci. Tension de ' + ussd.haut + '/' + bas + ' mmHg enregistree.';
+    } else ussd.fin = 'Format invalide. Exemple : 130/80. Veuillez recomposer le code.';
+    ussd.etat = 'fin';
+  }
+  else { ussd.etat = 'repos'; }
+  afficherUssd();
+});
+document.getElementById('ussd-cancel').addEventListener('click', function () {
+  ussd.etat = 'repos'; afficherUssd();
+});
 
-    async function handleLeadSubmit(event) {
-        event.preventDefault();
-        const form = event.target;
-        const btn = document.getElementById('lead-btn');
-        const originalText = btn.innerText;
-
-        btn.innerText = 'Envoi en cours...';
-        btn.disabled = true;
-
-        const data = new FormData(form);
-
-        try {
-            const response = await fetch(form.action, {
-                method: 'POST',
-                body: data,
-                headers: { 'Accept': 'application/json' }
-            });
-
-            if (response.ok) {
-                document.getElementById('leadModal').classList.add('hidden');
-                // On simule la génération du PDF
-                setTimeout(() => {
-                    alert("✅ Merci ! Le dossier PDF a été envoyé à votre adresse email. Nous vous recontacterons très vite pour la version pilote.");
-                }, 500);
-                form.reset();
-            } else {
-                alert("Erreur lors de l'envoi. Veuillez réessayer.");
-            }
-        } catch (error) {
-            alert("Erreur de connexion.");
-        } finally {
-            btn.innerText = originalText;
-            btn.disabled = false;
-        }
-    }
+afficherUssd();
+rendreTableau();
+setInterval(rendreTableau, 60 * 1000);
 </script>
 </body>
 </html>
