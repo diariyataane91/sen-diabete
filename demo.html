@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Démo interactive — SEN'Diabète</title>
+<title>Démo interactive, SEN'Diabète</title>
+<meta name="claude:search" content="Démo interactive avec données fictives : un téléphone simulé envoie une glycémie ou une tension par code USSD, et la mesure arrive dans l'espace médecin. Violet et pêche. Aussi : simulateur, démonstration produit.">
 <meta name="description" content="Essayez SEN'Diabète : envoyez une glycémie ou une tension par code USSD, voyez la mesure arriver dans l'espace médecin, et envoyez un SMS urgent au patient. Données fictives.">
 <link rel="icon" href="assets/logo-sen-diabete.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
 .banner-fictif{background:#FFF1C2;color:#4A3B00;text-align:center;padding:10px 16px;font-weight:500;font-size:16px}
@@ -64,31 +65,25 @@ dialog::backdrop{background:rgba(20,16,50,.5)}
 .dlg li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .dlg .close-row{display:flex;justify-content:flex-end;margin-top:20px}
 </style>
-<script data-goatcounter="https://sendiabete.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://sendiabete.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<p class="banner-fictif" role="note">Démonstration : toutes les données de cette page sont fictives. Aucun vrai patient.</p>
+<p class="banner-fictif" role="note">Démonstration : toutes les données de cette page sont fictives. Aucun vrai patient.</p>
 
 <header class="site">
   <div class="wrap nav">
-    <a class="logo" href="index.html"><img src="assets/logo-sen-diabete.png" alt=""><span>SEN'Diabète</span></a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="index.html#comment">Comment ça marche</a></li>
-        <li><a href="demo.html" aria-current="page">La démo</a></li>
-        <li><a href="pilote.html">Le pilote</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a class="btn btn-primary" href="pilote.html">Réserver une place de pilote</a></li>
-      </ul>
-    </nav>
+    <a class="logo" href="index.html" aria-label="SEN'Diabète, accueil"><img src="assets/logo-sen-diabete.png" alt="SEN'Diabète"></a>
+    <nav aria-label="Menu principal"><ul><li><a href="index.html#comment">Comment ça marche</a></li><li><a href="demo.html" aria-current="page">La démo</a></li><li><a href="pilote.html">Offre et prix</a></li><li><a href="borne.html">La borne</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+    <a class="btn btn-primary top-cta" href="pilote.html#reserver">Réserver mon pilote</a>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="index.html#comment">Comment ça marche</a></li><li><a href="demo.html" aria-current="page">La démo</a></li><li><a href="pilote.html">Offre et prix</a></li><li><a href="borne.html">La borne</a></li><li><a href="a-propos.html">À propos</a></li></ul></details>
   </div>
 </header>
 
 <main id="contenu">
   <div class="wrap demo-intro">
-    <h1>Démo : du téléphone du patient au tableau du médecin</h1>
-    <p class="sub" style="margin:0">À gauche, le téléphone d'Awa, une patiente fictive : elle envoie ses mesures par code USSD, et la mesure apparaît aussitôt à droite, dans l'espace médecin. Le SMS est réservé aux soignants : depuis l'espace médecin, envoyez un SMS urgent à Awa et regardez-le arriver sur son téléphone.</p>
+    <h1>Démo : du téléphone du patient au tableau du médecin</h1>
+    <p class="sub" style="margin:0">À gauche, le téléphone d'Awa, une patiente fictive : elle envoie ses mesures par code USSD, et la mesure apparaît aussitôt à droite, dans l'espace médecin. Le SMS est réservé aux soignants : depuis l'espace médecin, envoyez un SMS urgent à Awa et regardez-le arriver sur son téléphone.</p>
   </div>
 
   <div class="wrap demo-grid">
@@ -106,7 +101,7 @@ dialog::backdrop{background:rgba(20,16,50,.5)}
               <button id="ussd-btn" class="btn btn-dark" type="submit">Appeler</button>
               <button id="ussd-cancel" class="btn btn-ghost" type="button">Annuler</button>
             </form>
-            <p class="hint">Code USSD mutualisé de démonstration : <strong>#2121#</strong>. Chaque patient reçoit les consignes lors de son inscription.</p>
+            <p class="hint">Code USSD mutualisé de démonstration : <strong>#2121#</strong>. Chaque patient reçoit les consignes lors de son inscription.</p>
           </div>
           <div class="inbox">
             <h3>SMS reçus</h3>
@@ -136,7 +131,7 @@ dialog::backdrop{background:rgba(20,16,50,.5)}
 
         <form id="sms-form" class="sms-box">
           <h3>Envoyer un SMS urgent à un patient</h3>
-          <p class="hint" style="margin:0">Réservé aux soignants. SEN'Diabète n'est pas un service d'urgence : en cas d'urgence vitale, appelez le SAMU au 1515.</p>
+          <p class="hint" style="margin:0">Réservé aux soignants. SEN'Diabète n'est pas un service d'urgence : en cas d'urgence vitale, appelez le SAMU au 1515.</p>
           <div class="sms-grid">
             <div>
               <label for="sms-patient">Patient</label>
@@ -164,11 +159,11 @@ dialog::backdrop{background:rgba(20,16,50,.5)}
     <div class="wrap">
       <div class="cta-band">
         <div>
-          <h2>Et avec vos vrais patients ?</h2>
-          <p>3 places de pilote gratuit de 60 jours sont ouvertes pour des cabinets et cliniques à Dakar. Écrivez <strong>PILOTE</strong> sur WhatsApp au +221 77 165 71 72.</p>
+          <h2>Et avec vos vrais patients ?</h2>
+          <p>3 places de pilote gratuit de 60 jours sont ouvertes pour des cabinets et cliniques à Dakar. Écrivez <strong>PILOTE</strong> sur WhatsApp au +221 71 165 71 72.</p>
         </div>
         <div class="btn-row">
-          <a class="btn btn-wa" href="https://wa.me/221771657172?text=PILOTE%20%E2%80%94%20Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20place%20de%20pilote%20SEN%27Diab%C3%A8te.">Écrire PILOTE sur WhatsApp</a>
+          <a class="btn btn-wa" href="https://wa.me/221711657172?text=PILOTE%20%E2%80%94%20Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20place%20de%20pilote%20SEN%27Diab%C3%A8te.">Écrire PILOTE sur WhatsApp</a>
           <a class="btn btn-light" href="pilote.html">Voir les conditions</a>
         </div>
       </div>
@@ -192,14 +187,17 @@ dialog::backdrop{background:rgba(20,16,50,.5)}
 <footer class="site">
   <div class="wrap foot">
     <div>
-      <p style="margin:0 0 6px"><strong style="color:#fff">SEN'Diabète</strong> · Dakar, Sénégal</p>
-      <p style="margin:0">NINEA 008948690 · © 2026 SEN'Diabète</p>
+      <p><strong>SEN'Diabète</strong>, Dakar, Sénégal</p>
+      <p>NINEA 008948690 · © 2026 SEN'Diabète</p>
+      <p class="fine">Dossier déposé auprès de la CDP Sénégal, autorisation en attente. Aucun déploiement auprès de patients avant cette autorisation.</p>
     </div>
     <ul>
       <li><a href="mailto:contact@sen-diabete.com">contact@sen-diabete.com</a></li>
-      <li><a href="https://wa.me/221771657172">WhatsApp : +221 77 165 71 72</a></li>
+      <li><a href="https://wa.me/221711657172">WhatsApp : +221 71 165 71 72</a></li>
     </ul>
     <ul>
+      <li><a href="pilote.html">Offre et prix</a></li>
+      <li><a href="borne.html">Louer une borne</a></li>
       <li><a href="a-propos.html">À propos</a></li>
       <li><a href="confidentialite.html">Politique de confidentialité</a></li>
     </ul>
